@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KPL Saurabha Residents Association — Monthly Financial Dashboard</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #1d4ed8;
+      --primary-dark: #1e3a8a;
+      --primary-light: #eff6ff;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #b91c1c;
+      --red-bg: #fee2e2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+      --purple: #6d28d9;
+      --teal: #0d9488;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 20px;
+    }
+    .container { max-width: 1220px; margin: 0 auto; }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 65%, #1d4ed8 100%);
+      color: #fff;
+      padding: 26px 30px;
+      border-radius: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 10px 25px -5px rgba(30, 58, 138, 0.25);
+    }
+    .header h1 { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.02em; }
+    .header p { color: #cbd5e1; font-size: 0.9rem; margin-top: 4px; }
+    .status-pill {
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(74, 222, 128, 0.55);
+      color: #bbf7d0;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+    .month-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab-btn {
+      padding: 10px 18px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--primary); color: var(--primary); transform: translateY(-1px); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 10px rgba(29, 78, 216, 0.28);
+    }
+    .action-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      padding: 9px 15px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: #f8fafc; border-color: #cbd5e1; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 18px;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.03);
+    }
+    .kpi-card.expense { border-top-color: #f97316; }
+    .kpi-card.green { border-top-color: #16a34a; }
+    .kpi-card.teal { border-top-color: #0d9488; }
+    .kpi-card.amber { border-top-color: #d97706; }
+
+    .kpi-title { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 1.52rem; font-weight: 800; margin: 6px 0 4px; color: var(--text); font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 0.8rem; color: var(--muted); }
+    .kpi-card.green .kpi-val { color: var(--green); }
+    .kpi-card.amber .kpi-val { color: var(--amber); }
+
+    /* Visual Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .chart-box {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .bar-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .bar-label-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .bar-track {
+      height: 12px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+    .bar-fill { height: 100%; transition: width 0.4s ease; }
+
+    .donut-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 24px;
+    }
+    .donut-svg { width: 170px; height: 170px; flex-shrink: 0; }
+    .legend-list { flex: 1; min-width: 210px; display: flex; flex-direction: column; gap: 8px; }
+    .legend-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.83rem;
+      gap: 8px;
+    }
+    .legend-left { display: flex; align-items: center; gap: 8px; }
+    .legend-dot { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+
+    /* Trend Comparison Bars */
+    .trend-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-top: 8px;
+    }
+    .trend-col {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+    .trend-col:hover, .trend-col.active-col {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .trend-month { font-size: 0.85rem; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between; }
+    .trend-bars {
+      height: 110px;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #cbd5e1;
+      margin-bottom: 8px;
+    }
+    .t-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; }
+    .t-bar { width: 100%; max-width: 34px; border-radius: 6px 6px 0 0; transition: height 0.4s ease; }
+    .t-bar-tag { font-size: 0.7rem; color: var(--muted); margin-top: 4px; font-weight: 600; }
+    .trend-meta { font-size: 0.78rem; color: #334155; display: flex; flex-direction: column; gap: 2px; }
+
+    /* Sections & Tables */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(15, 23, 42, 0.03);
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .card-header h2 { font-size: 1.05rem; font-weight: 700; }
+    .badge {
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--green-bg);
+      color: var(--green);
+    }
+    .badge.amber { background: var(--amber-bg); color: var(--amber); }
+    .badge.blue { background: var(--primary-light); color: var(--primary); }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 700; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    tr.total-row td { font-weight: 800; background: #f8fafc; border-top: 2px solid #cbd5e1; border-bottom: none; }
+    tr.sub-total td { font-weight: 700; background: #f8fafc; }
+    .pos { color: var(--green); font-weight: 700; }
+    .neg { color: var(--red); font-weight: 700; }
+
+    .mini-progress {
+      width: 60px;
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .mini-progress-fill { height: 100%; background: var(--primary); }
+
+    .notes-list { padding-left: 18px; color: #334155; font-size: 0.88rem; }
+    .notes-list li { margin-bottom: 8px; }
+
+    /* Modals */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 50;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+    }
+    .modal h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .modal p.desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 16px; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; color: #334155; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.86rem;
+      font-family: inherit;
+    }
+    .form-group textarea { min-height: 90px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
+    .modal-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; }
+
+    @media (max-width: 640px) {
+      .charts-grid, .grid-2, .trend-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .action-btns, .month-tabs { display: none !important; }
+      .card, .kpi-card { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div>
+      <h1>KPL Saurabha Residents Association</h1>
+      <p>Monthly Committee Financial Dashboard &bull; Reconciled Bank Statement</p>
+    </div>
+    <div class="status-pill">
+      <span class="status-dot"></span>
+      <span id="headerBadge">November 2026 &bull; 100% Reconciled</span>
+    </div>
+  </div>
+
+  <div class="controls">
+    <div class="month-tabs" id="monthTabs">
+      <button class="tab-btn" data-month="sep" onclick="selectMonth('sep')">September 2026 (Reconciled)</button>
+      <button class="tab-btn" data-month="oct" onclick="selectMonth('oct')">October 2026 (Reconciled)</button>
+      <button class="tab-btn active" data-month="nov" onclick="selectMonth('nov')">November 2026 (Reconciled)</button>
+    </div>
+    <div class="action-btns">
+      <button class="btn" id="editMonthBtn" style="display:none;" onclick="openEditModal()">Edit Month Data</button>
+      <button class="btn" onclick="openWhatsAppModal()">Copy WhatsApp Summary</button>
+      <button class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="kpiGrid"></div>
+
+  <!-- Visual Charts Section -->
+  <div class="charts-grid">
+    <div class="card">
+      <div class="card-header">
+        <h2>Expense Distribution</h2>
+        <span class="badge blue" id="chartExpenseTotal">Operating Outflow</span>
+      </div>
+      <div class="donut-wrap" id="expenseDonutBox"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>3-Month Cash Flow Comparison (Sep – Nov 2026)</h2>
+        <span class="badge">Click Month to Switch</span>
+      </div>
+      <div class="trend-grid" id="trendComparisonBox"></div>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="card-header">
+        <h2>Income &amp; Bank Reconciliation</h2>
+        <span class="badge">100% Reconciled</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Particulars</th><th class="num">Amount (₹)</th></tr>
+        </thead>
+        <tbody id="reconBody"></tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <h2>Vendor Expense Breakdown</h2>
+        <span class="badge blue" id="vendorCountBadge">6 Disbursements</span>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Vendor / Payee</th><th>Account / Service</th><th class="num">Amount (₹)</th><th class="num">Share</th></tr>
+        </thead>
+        <tbody id="vendorBody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Pending Flat Receivables &amp; Member Adjustments</h2>
+      <span class="badge amber">Follow-up &amp; Credits</span>
+    </div>
+    <table>
+      <thead>
+        <tr><th>Flat / Account</th><th>Category</th><th class="num">Due / Adj. (₹)</th><th>Remarks</th></tr>
+      </thead>
+      <tbody id="receivablesBody"></tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h2>Audit &amp; Committee Notes</h2>
+      <span class="badge blue">Highlights</span>
+    </div>
+    <ul class="notes-list" id="notesList"></ul>
+  </div>
+</div>
+
+<!-- Edit Modal (Hidden unless ?admin=1) -->
+<div class="modal-backdrop" id="editModal">
+  <div class="modal">
+    <h3 id="editModalTitle">Edit Monthly Figures</h3>
+    <p class="desc">Update the numbers below for the selected month and click <strong>Save &amp; Update Dashboard</strong>.</p>
+    <div class="form-grid">
+      <div class="form-group"><label>Opening Balance (Axis ₹)</label><input type="number" step="0.01" id="inpOpening"></div>
+      <div class="form-group"><label>Maintenance Collected (₹)</label><input type="number" step="0.01" id="inpMaint"></div>
+      <div class="form-group"><label>EB Collected (₹)</label><input type="number" step="0.01" id="inpEb"></div>
+      <div class="form-group"><label>Party Hall / Other Credits (₹)</label><input type="number" step="0.01" id="inpOther"></div>
+      <div class="form-group"><label>Transfer Out to Corpus (₹)</label><input type="number" step="0.01" id="inpCorpusOut"></div>
+      <div class="form-group"><label>SBI Base Balance (₹)</label><input type="number" step="0.01" id="inpSbi"></div>
+    </div>
+    <div class="form-group">
+      <label>Vendor Disbursements (One per line: Vendor Name | Category | Amount)</label>
+      <textarea id="inpVendors"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Pending Receivables &amp; Adjustments (One per line: Flat | Category | Amount | Remarks)</label>
+      <textarea id="inpReceivables"></textarea>
+    </div>
+    <div class="form-group">
+      <label>Committee Notes (One per line)</label>
+      <textarea id="inpNotes"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="resetCurrentMonth()">Reset Default Data</button>
+      <button class="btn" onclick="closeEditModal()">Close</button>
+      <button class="btn btn-primary" onclick="saveMonthEdits()">Save &amp; Update Dashboard</button>
+    </div>
+  </div>
+</div>
+
+<!-- WhatsApp Modal -->
+<div class="modal-backdrop" id="waModal">
+  <div class="modal">
+    <h3>WhatsApp Financial Summary</h3>
+    <p class="desc">Select and copy the message below to paste directly into your Residents WhatsApp group:</p>
+    <div class="form-group">
+      <textarea id="waText" style="min-height: 270px;"></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn" onclick="copyWhatsApp()">Copy Text</button>
+      <button class="btn btn-primary" onclick="closeWhatsAppModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const DEFAULT_DATA = {
+  sep: {
+    shortLabel: "Sep 2026",
+    label: "September 2026 (Reconciled)",
+    headerTitle: "September 2026 • 100% Reconciled",
+    opening: 12450.00,
+    maint: 198500.00,
+    eb: 71200.00,
+    other: 8500.00,
+    corpusOut: 0.00,
+    sbi: 15493.67,
+    maintSub: "Direct NoBrokerHood & UPI Settlements",
+    otherLabel: "Other Credits (Move-in / Party Hall)",
+    expenseNote: "5 Reconciled Disbursements",
+    receivablesSub: "All Sep Dues Settled",
+    vendors: [
+      { name: "BESCOM (Bangalore Electric Supply)", category: "Electricity Bill", amount: 124600.00 },
+      { name: "Vikki Chaudhary", category: "Security & Housekeeping", amount: 55000.00 },
+      { name: "Annapoorneshwari Water Supply", category: "Water Supply (Tankers)", amount: 52000.00 },
+      { name: "Routine Maintenance & Misc", category: "Repairs & Operations", amount: 34384.00 },
+      { name: "M Honnura", category: "Garbage Collector", amount: 5640.00 }
+    ],
+    receivables: [],
+    notes: [
+      "September 2026 accounts reconciled with Axis Bank statement: Opening ₹12,450.00 + Credits ₹2,78,200.00 - Debits ₹2,71,624.00 = Closing ₹19,026.00 (carried forward as October 2026 Opening Balance)."
+    ]
+  },
+  oct: {
+    shortLabel: "Oct 2026",
+    label: "October 2026 (Reconciled)",
+    headerTitle: "October 2026 • 100% Reconciled",
+    opening: 19026.00,
+    maint: 201399.00,
+    eb: 76804.00,
+    other: 26078.00,
+    corpusOut: 0.00,
+    sbi: 15493.67,
+    maintSub: "NoBroker + Ganesh + 203",
+    otherLabel: "Other Credits (TPARTY, Party Hall, Refund & Pool)",
+    expenseNote: "9 Bank Disbursements (Net ₹2,77,699.54)",
+    receivablesSub: "3 Flats Due (After ₹16,300 Diesel Pool)",
+    vendors: [
+      { name: "BESCOM (Bangalore Electric Supply)", category: "Electricity Bill", amount: 131819.54 },
+      { name: "Vikki Chaudhary (Bikki ₹17.5k + Roshan ₹16k + HK ₹13.5k + ₹9.9k)", category: "Security & Housekeeping", amount: 56900.00 },
+      { name: "Annapoorneshwari Water Supply", category: "Water Supply (Tankers)", amount: 43500.00 },
+      { name: "Ganesh", category: "Water Supply", amount: 16500.00 },
+      { name: "Sri Sai Sirish Enterprises (Diesel)", category: "Generator Fuel", amount: 11990.00 },
+      { name: "Shravan", category: "Maintenance & Technical", amount: 7500.00 },
+      { name: "M Honnura", category: "Garbage Collector", amount: 5640.00 },
+      { name: "Chetan Byrappa", category: "Reimbursement", amount: 3850.00 },
+      { name: "Home Run BillDesk (Reversed 16/11 via ₹2,185 Cr)", category: "Reversed Transaction", amount: 2185.00 }
+    ],
+    receivables: [
+      { flat: "Flat 305", category: "EB Meter Bill", amount: 692.00, remarks: "₹1,692 billed less ₹1,000 diesel advance credit; Maint paid via Ganesh" },
+      { flat: "Flat 011", category: "EB Meter Bill", amount: 60.00, remarks: "Vacant flat EB unpaid; Maint paid via Ganesh" },
+      { flat: "Flat 212", category: "Maintenance Rounding", amount: 1.00, remarks: "₹3,800 billed less ₹2,799 NoBroker & ₹1,000 diesel; paid ₹3,600 for Flat 203" },
+      { flat: "Flat 306 (Ajay)", category: "Refund Payable (-₹4,000)", amount: 0.00, remarks: "₹4,000 Ganesha Celebration advance to be refunded; Maint settled via ₹1,700 + ₹2,300 diesel" },
+      { flat: "Flats 109, 304, 406", category: "Advance Credit (-₹3,000)", amount: 0.00, remarks: "₹1,000 diesel contribution each paid despite full maintenance payment (carry forward)" }
+    ],
+    notes: [
+      "October 2026 Maintenance reconciled with Axis Bank statement (01/11–30/11/2026): Opening ₹19,026.00 + Credits ₹3,04,281.00 - Debits ₹2,79,884.54 = Closing ₹43,422.46.",
+      "Ganesh KA bulk UPI pool (₹53,000.00 + ₹693.00) settled maintenance for 16 flats (4, 8, 9, 11, 101, 103, 110, 112, 202, 206, 210, 305, 310, 404, 407, 411 = ₹52,800.00; ₹893.00 unallocated); Flat 203 (₹3,600) paid by Flat 212 owner (Chetan BY).",
+      "15-Flat Diesel Pool collected ₹16,300.00 (₹1,000 each from 14 flats + ₹2,300 from Flat 306) vs. ₹11,990.00 diesel bill (₹4,310.00 surplus); ₹1,000 diesel credit shifted from maintenance to EB for Flat 305.",
+      "Off-bank cash operational sheet totaled ₹17,050.00 (Borewell ₹4,000, Airtel ₹3,300, Dustbin ₹2,950, Bonus ₹2,500, Filter cleaning ₹1,700, Chair transport ₹1,000, Dhana Electrician ₹900, Mobile Recharge ₹700).",
+      "Corpus & Member Adjustments: Dr. Shiva (Flat 206) ₹5,000.00 advance for Bikki hospital expenses adjusted to Corpus Fund; Ajay (Flat 306) ₹4,000.00 Ganesha Celebration payment marked for refund."
+    ]
+  },
+  nov: {
+    shortLabel: "Nov 2026",
+    label: "November 2026 (Reconciled)",
+    headerTitle: "November 2026 • 100% Reconciled",
+    opening: 43422.46,
+    maint: 207300.00,
+    eb: 84720.00,
+    other: 50000.00,
+    corpusOut: 0.00,
+    sbi: 15493.67,
+    maintSub: "NoBroker ₹1,54,900 + Ganesh ₹52,400",
+    otherLabel: "Corpus Reimbursement Credit (15/12 IFT for 13/12 Contra Payout)",
+    expenseNote: "Net Operating ₹2,45,197.54 (Excl. ₹50k Corpus)",
+    receivablesSub: "₹6,200 Maint/Ganesh + ₹5,328 EB (5 Flats)",
+    vendors: [
+      { name: "BESCOM (Bangalore Electric Supply)", category: "Electricity Bill", amount: 117047.54 },
+      { name: "Nagaraj M", category: "Water Supply (Tankers)", amount: 69550.00 },
+      { name: "Mahandran C (Reimbursed via Corpus IFT 15/12)", category: "Corpus Contra Expense", amount: 50000.00 },
+      { name: "Vikki Chaudhary (₹47,000 + ₹2,000)", category: "Security & Housekeeping", amount: 49000.00 },
+      { name: "M Honnura", category: "Garbage Collector", amount: 5800.00 },
+      { name: "Chetan Byrappa (₹800 Airtel via Ajay + ₹1,000 Amazon Dustbin + ₹2,000)", category: "Reimbursement", amount: 3800.00 }
+    ],
+    receivables: [
+      { flat: "Flat 406", category: "Maintenance & EB", amount: 5104.00, remarks: "₹4,000.00 Maintenance + ₹1,104.00 EB (92 units @ ₹12/unit) unpaid" },
+      { flat: "Flat 107", category: "Base Maintenance", amount: 2000.00, remarks: "Maintenance unpaid (₹2,000.00 per updated schedule)" },
+      { flat: "Flat 008", category: "EB Meter Bill", amount: 1920.00, remarks: "160 units @ ₹12/unit unpaid (Maint settled via Ganesh)" },
+      { flat: "Flat 004", category: "EB Meter Bill", amount: 1560.00, remarks: "130 units @ ₹12/unit unpaid (Maint settled via Ganesh)" },
+      { flat: "Flat 411", category: "EB Meter Bill", amount: 744.00, remarks: "62 units @ ₹12/unit unpaid (Maint settled via Ganesh)" },
+      { flat: "Ganesh KA (16-Flat Pool)", category: "Bulk Maintenance Shortfall", amount: 200.00, remarks: "₹52,800.00 billed less ₹200.00 Nov advance & ₹52,400.00 paid (06/12)" },
+      { flat: "Flat 304", category: "Advance Credit Adjustment", amount: 0.00, remarks: "₹3,800.00 Maint settled via ₹2,800.00 NoBroker + ₹1,000.00 diesel advance credit" }
+    ],
+    notes: [
+      "November 2026 billing cycle reconciled with Axis Bank statement (01/12–20/12/2026): Opening ₹43,422.46 + Credits ₹3,42,020.00 - Debits ₹2,95,197.54 = Closing ₹90,244.92.",
+      "Ganesh KA bulk UPI pool (₹52,400.00 on 06/12) + ₹200.00 prior-month advance settled maintenance for 16 flats (004, 008, 009, 011, 101, 103, 110, 112, 202, 206, 210, 305, 310, 404, 407, 411 = ₹52,800.00), leaving ₹200.00 balance due.",
+      "Flat 106 total bill of ₹7,076.00 (₹4,000.00 Maint + ₹2,076.00 EB + ₹1,000.00 EV) settled via 18/12 IFT; Flat 110 EB (₹1,932.00) settled via 15/12 IMPS.",
+      "Flat 304 base maintenance (₹3,800.00) settled via ₹2,800.00 NoBrokerHood payment + ₹1,000.00 prior diesel advance credit.",
+      "Reimbursements (Chetan Byrappa ₹3,800.00 total): ₹1,800.00 on 06/12 covers ₹800.00 Airtel internet paid via Ajay + ₹1,000.00 Amazon dustbin purchase, plus ₹2,000.00 transfer on 11/12.",
+      "Corpus Contra Entry: ₹50,000.00 paid to Mahandran C on 13/12 from Maintenance in error was reimbursed in full via ₹50,000.00 Corpus IFT on 15/12 (net ₹0.00 impact)."
+    ]
+  }
+};
+
+const PALETTE = ['#1d4ed8', '#0d9488', '#f59e0b', '#6366f1', '#ec4899', '#8b5cf6', '#10b981', '#64748b', '#94a3b8'];
+
+let currentMonth = 'nov';
+let store = JSON.parse(localStorage.getItem('kpl_dashboard_v3') || 'null') || JSON.parse(JSON.stringify(DEFAULT_DATA));
+
+// Show Edit Month Data button only when ?admin=1 is present in URL
+if (new URLSearchParams(window.location.search).get('admin') === '1') {
+  document.getElementById('editMonthBtn').style.display = 'inline-block';
+}
+
+function fmt(num) {
+  return '₹' + Number(num || 0).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+}
+
+function fmtShort(num) {
+  const n = Number(num || 0);
+  if (n >= 100000) return '₹' + (n / 100000).toFixed(2) + 'L';
+  if (n >= 1000) return '₹' + (n / 1000).toFixed(1) + 'k';
+  return '₹' + n.toFixed(0);
+}
+
+function selectMonth(m) {
+  currentMonth = m;
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.month === m));
+  render();
+}
+
+function getMonthMetrics(mKey) {
+  const d = store[mKey];
+  const flatCollections = d.maint + d.eb;
+  const totalCredits = flatCollections + d.other;
+  const totalDebits = d.vendors.reduce((s, v) => s + Number(v.amount || 0), 0);
+  const netSurplus = totalCredits - totalDebits;
+  const closingAxis = d.opening + totalCredits - totalDebits - d.corpusOut;
+  const totalLiquid = closingAxis + d.sbi;
+  const totalPending = d.receivables.reduce((s, r) => s + Number(r.amount || 0), 0);
+
+  // Exclude ₹50k Corpus contra entry from Nov operating visuals so operational expenses stay apples-to-apples
+  const opVendors = d.vendors.filter(v => !v.category.toLowerCase().includes('contra'));
+  const opExpenses = opVendors.reduce((s, v) => s + Number(v.amount || 0), 0);
+  const opCollections = mKey === 'nov' ? flatCollections : totalCredits;
+
+  return { d, flatCollections, totalCredits, totalDebits, netSurplus, closingAxis, totalLiquid, totalPending, opVendors, opExpenses, opCollections };
+}
+
+function renderCharts(metrics) {
+  const { opVendors, opExpenses } = metrics;
+  document.getElementById('chartExpenseTotal').textContent = `Operating Outflow: ${fmt(opExpenses)}`;
+
+  // 1. SVG Donut Chart
+  const radius = 64;
+  const circumference = 2 * Math.PI * radius;
+  let offset = 0;
+  let circlesHtml = '';
+  let legendHtml = '';
+
+  opVendors.forEach((v, idx) => {
+    const color = PALETTE[idx % PALETTE.length];
+    const pct = opExpenses > 0 ? (v.amount / opExpenses) : 0;
+    const dash = pct * circumference;
+    circlesHtml += `<circle cx="85" cy="85" r="${radius}" fill="transparent" stroke="${color}" stroke-width="24"
+      stroke-dasharray="${dash} ${circumference - dash}" stroke-dashoffset="${-offset}" transform="rotate(-90 85 85)"></circle>`;
+    offset += dash;
+
+    const shortName = v.name.split('(')[0].trim();
+    legendHtml += `
+      <div class="legend-item">
+        <div class="legend-left">
+          <span class="legend-dot" style="background:${color}"></span>
+          <span>${shortName}</span>
+        </div>
+        <strong>${(pct * 100).toFixed(1)}% (${fmtShort(v.amount)})</strong>
+      </div>`;
+  });
+
+  document.getElementById('expenseDonutBox').innerHTML = `
+    <svg class="donut-svg" viewBox="0 0 170 170">
+      <circle cx="85" cy="85" r="${radius}" fill="transparent" stroke="#e2e8f0" stroke-width="24"></circle>
+      ${circlesHtml}
+      <text x="85" y="81" text-anchor="middle" font-size="11" fill="#64748b" font-weight="700">OPERATING</text>
+      <text x="85" y="99" text-anchor="middle" font-size="13.5" fill="#0f172a" font-weight="800">${fmtShort(opExpenses)}</text>
+    </svg>
+    <div class="legend-list">${legendHtml}</div>
+  `;
+
+  // 2. 3-Month Comparison Bar Chart
+  const keys = ['sep', 'oct', 'nov'];
+  const allM = keys.map(k => ({ key: k, ...getMonthMetrics(k) }));
+  const maxVal = Math.max(...allM.map(m => Math.max(m.opCollections, m.opExpenses, m.closingAxis)), 1);
+
+  document.getElementById('trendComparisonBox').innerHTML = allM.map(m => {
+    const colH = Math.max(8, Math.round((m.opCollections / maxVal) * 86));
+    const expH = Math.max(8, Math.round((m.opExpenses / maxVal) * 86));
+    const clsH = Math.max(8, Math.round((m.closingAxis / maxVal) * 86));
+    const isActive = m.key === currentMonth;
+
+    return `
+      <div class="trend-col ${isActive ? 'active-col' : ''}" onclick="selectMonth('${m.key}')">
+        <div class="trend-month">
+          <span>${m.d.shortLabel}</span>
+          <span style="color:var(--green);font-size:0.75rem;">+${fmtShort(m.netSurplus)}</span>
+        </div>
+        <div class="trend-bars">
+          <div class="t-bar-wrap">
+            <div class="t-bar" style="height:${colH}px;background:#1d4ed8;" title="Collections: ${fmt(m.opCollections)}"></div>
+            <span class="t-bar-tag">In</span>
+          </div>
+          <div class="t-bar-wrap">
+            <div class="t-bar" style="height:${expH}px;background:#f97316;" title="Expenses: ${fmt(m.opExpenses)}"></div>
+            <span class="t-bar-tag">Out</span>
+          </div>
+          <div class="t-bar-wrap">
+            <div class="t-bar" style="height:${clsH}px;background:#16a34a;" title="Closing Axis: ${fmt(m.closingAxis)}"></div>
+            <span class="t-bar-tag">Close</span>
+          </div>
+        </div>
+        <div class="trend-meta">
+          <div><strong>In:</strong> ${fmtShort(m.opCollections)}</div>
+          <div><strong>Out:</strong> ${fmtShort(m.opExpenses)}</div>
+          <div><strong>Axis Close:</strong> ${fmtShort(m.closingAxis)}</div>
+        </div>
+      </div>`;
+  }).join('');
+}
+
+function render() {
+  const m = getMonthMetrics(currentMonth);
+  const { d, totalCredits, totalDebits, netSurplus, closingAxis, totalLiquid, totalPending, opExpenses, opCollections } = m;
+
+  document.getElementById('headerBadge').textContent = d.headerTitle;
+
+  // KPI Cards
+  document.getElementById('kpiGrid').innerHTML = `
+    <div class="kpi-card">
+      <div class="kpi-title">Total Collections</div>
+      <div class="kpi-val">${fmt(opCollections)}</div>
+      <div class="kpi-sub">Maint: ${fmt(d.maint).replace('.00','')} &bull; EB: ${fmt(d.eb).replace('.00','')}</div>
+    </div>
+    <div class="kpi-card expense">
+      <div class="kpi-title">Operating Expenses</div>
+      <div class="kpi-val">${fmt(opExpenses)}</div>
+      <div class="kpi-sub">${d.expenseNote}</div>
+    </div>
+    <div class="kpi-card green">
+      <div class="kpi-title">Net Monthly Surplus</div>
+      <div class="kpi-val">${fmt(netSurplus)}</div>
+      <div class="kpi-sub">Opening ${fmt(d.opening)} + Net ${fmt(netSurplus)}</div>
+    </div>
+    <div class="kpi-card teal">
+      <div class="kpi-title">Axis Bank Closing</div>
+      <div class="kpi-val">${fmt(closingAxis)}</div>
+      <div class="kpi-sub">+ ${fmt(d.sbi)} SBI Base Balance</div>
+    </div>
+    <div class="kpi-card amber">
+      <div class="kpi-title">Pending Receivables</div>
+      <div class="kpi-val">${fmt(totalPending)}</div>
+      <div class="kpi-sub">${d.receivablesSub}</div>
+    </div>
+  `;
+
+  renderCharts(m);
+
+  // Reconciliation Table
+  const totalFunds = d.opening + totalCredits;
+  document.getElementById('reconBody').innerHTML = `
+    <tr><td>Opening Balance (Axis Bank)</td><td class="num">${fmt(d.opening)}</td></tr>
+    <tr><td>Maintenance Collected (${d.maintSub})</td><td class="num">${fmt(d.maint)}</td></tr>
+    <tr><td>EB &amp; EV Charges Collected</td><td class="num">${fmt(d.eb)}</td></tr>
+    <tr><td>${d.otherLabel}</td><td class="num">${fmt(d.other)}</td></tr>
+    <tr class="sub-total"><td>Total Funds Available</td><td class="num">${fmt(totalFunds)}</td></tr>
+    <tr><td>Less: Total Bank Disbursements</td><td class="num neg">-${fmt(totalDebits)}</td></tr>
+    <tr><td>Net Operating Surplus (Month)</td><td class="num pos">${fmt(netSurplus)}</td></tr>
+    <tr><td>Less: Transfer Out to Corpus Fund</td><td class="num">-${fmt(d.corpusOut)}</td></tr>
+    <tr class="sub-total"><td>Closing Balance (Axis Bank)</td><td class="num">${fmt(closingAxis)}</td></tr>
+    <tr><td>SBI Reserve / Base Balance</td><td class="num">${fmt(d.sbi)}</td></tr>
+    <tr class="total-row"><td>Total Liquid Cash Position</td><td class="num pos">${fmt(totalLiquid)}</td></tr>
+  `;
+
+  // Vendor Table
+  document.getElementById('vendorCountBadge').textContent = `${d.vendors.length} Disbursements`;
+  let vHtml = d.vendors.map((v, idx) => {
+    const pct = totalDebits > 0 ? ((v.amount / totalDebits) * 100) : 0;
+    const color = PALETTE[idx % PALETTE.length];
+    return `<tr>
+      <td><strong>${v.name}</strong></td>
+      <td>${v.category}</td>
+      <td class="num">${fmt(v.amount)}</td>
+      <td class="num">
+        ${pct.toFixed(1)}%
+        <span class="mini-progress"><span class="mini-progress-fill" style="width:${Math.min(100, pct)}%;background:${color};"></span></span>
+      </td>
+    </tr>`;
+  }).join('');
+  vHtml += `<tr class="total-row"><td colspan="2">Total Bank Disbursements</td><td class="num">${fmt(totalDebits)}</td><td class="num">100.0%</td></tr>`;
+  document.getElementById('vendorBody').innerHTML = vHtml;
+
+  // Receivables Table
+  const dueFlatsCount = d.receivables.filter(r => r.amount > 0).length;
+  let rHtml = d.receivables.length ? d.receivables.map(r => `
+    <tr>
+      <td><strong>${r.flat}</strong></td>
+      <td>${r.category}</td>
+      <td class="num ${r.amount > 0 ? 'neg' : ''}">${fmt(r.amount)}</td>
+      <td>${r.remarks}</td>
+    </tr>
+  `).join('') : `<tr><td colspan="4" style="text-align:center;color:var(--muted);">No pending receivables recorded for this month.</td></tr>`;
+  rHtml += `<tr class="total-row"><td colspan="2">Total Net Pending Receivables</td><td class="num">${fmt(totalPending)}</td><td>${dueFlatsCount} Accounts with Pending Balance</td></tr>`;
+  document.getElementById('receivablesBody').innerHTML = rHtml;
+
+  // Notes
+  document.getElementById('notesList').innerHTML = d.notes.map(n => `<li>${n}</li>`).join('');
+}
+
+function openEditModal() {
+  const d = store[currentMonth];
+  document.getElementById('editModalTitle').textContent = `Edit Monthly Figures (${d.label.replace(' (Reconciled)','')})`;
+  document.getElementById('inpOpening').value = d.opening;
+  document.getElementById('inpMaint').value = d.maint;
+  document.getElementById('inpEb').value = d.eb;
+  document.getElementById('inpOther').value = d.other;
+  document.getElementById('inpCorpusOut').value = d.corpusOut;
+  document.getElementById('inpSbi').value = d.sbi;
+  document.getElementById('inpVendors').value = d.vendors.map(v => `${v.name} | ${v.category} | ${v.amount}`).join('\n');
+  document.getElementById('inpReceivables').value = d.receivables.map(r => `${r.flat} | ${r.category} | ${r.amount} | ${r.remarks}`).join('\n');
+  document.getElementById('inpNotes').value = d.notes.join('\n');
+  document.getElementById('editModal').classList.add('open');
+}
+
+function closeEditModal() { document.getElementById('editModal').classList.remove('open'); }
+
+function saveMonthEdits() {
+  const d = store[currentMonth];
+  d.opening = parseFloat(document.getElementById('inpOpening').value) || 0;
+  d.maint = parseFloat(document.getElementById('inpMaint').value) || 0;
+  d.eb = parseFloat(document.getElementById('inpEb').value) || 0;
+  d.other = parseFloat(document.getElementById('inpOther').value) || 0;
+  d.corpusOut = parseFloat(document.getElementById('inpCorpusOut').value) || 0;
+  d.sbi = parseFloat(document.getElementById('inpSbi').value) || 0;
+
+  d.vendors = document.getElementById('inpVendors').value.split('\n').filter(l => l.trim()).map(line => {
+    const [name = '', category = '', amount = '0'] = line.split('|').map(s => s.trim());
+    return { name, category, amount: parseFloat(amount) || 0 };
+  });
+
+  d.receivables = document.getElementById('inpReceivables').value.split('\n').filter(l => l.trim()).map(line => {
+    const [flat = '', category = '', amount = '0', remarks = ''] = line.split('|').map(s => s.trim());
+    return { flat, category, amount: parseFloat(amount) || 0, remarks };
+  });
+
+  d.notes = document.getElementById('inpNotes').value.split('\n').filter(l => l.trim());
+  localStorage.setItem('kpl_dashboard_v3', JSON.stringify(store));
+  closeEditModal();
+  render();
+}
+
+function resetCurrentMonth() {
+  store[currentMonth] = JSON.parse(JSON.stringify(DEFAULT_DATA[currentMonth]));
+  localStorage.setItem('kpl_dashboard_v3', JSON.stringify(store));
+  closeEditModal();
+  render();
+}
+
+function openWhatsAppModal() {
+  const d = store[currentMonth];
+  const totalCredits = d.maint + d.eb + d.other;
+  const totalDebits = d.vendors.reduce((s, v) => s + Number(v.amount || 0), 0);
+  const closingAxis = d.opening + totalCredits - totalDebits - d.corpusOut;
+  const totalPending = d.receivables.reduce((s, r) => s + Number(r.amount || 0), 0);
+
+  const vendorLines = d.vendors.map(v => `• ${v.name}: ${fmt(v.amount)}`).join('\n');
+  const recLines = d.receivables.filter(r => r.amount > 0).map(r => `• ${r.flat}: ${fmt(r.amount)} (${r.category})`).join('\n');
+
+  document.getElementById('waText').value =
+`*KPL Saurabha Residents Association — ${d.label.replace(' (Reconciled)','')} Financial Summary*
+
+*Opening Balance (Axis):* ${fmt(d.opening)}
+*Total Collections:* ${fmt(d.maint + d.eb)}
+• Maintenance: ${fmt(d.maint)}
+• EB & EV Charges: ${fmt(d.eb)}
+• Other / Contra Credits: ${fmt(d.other)}
+
+*Bank Disbursements:* ${fmt(totalDebits)}
+${vendorLines}
+
+*Net Monthly Surplus:* ${fmt(totalCredits - totalDebits)}
+*Closing Balance (Axis):* ${fmt(closingAxis)}
+*SBI Reserve Balance:* ${fmt(d.sbi)}
+*Total Liquid Cash:* ${fmt(closingAxis + d.sbi)}
+
+*Pending Receivables (${fmt(totalPending)}):*
+${recLines || '• Nil'}`;
+
+  document.getElementById('waModal').classList.add('open');
+}
+
+function closeWhatsAppModal() { document.getElementById('waModal').classList.remove('open'); }
+
+function copyWhatsApp() {
+  const ta = document.getElementById('waText');
+  ta.select();
+  document.execCommand('copy');
+  alert('Summary copied to clipboard!');
+}
+
+render();
+</script>
+</body>
+</html>
