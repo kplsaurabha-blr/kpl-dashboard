@@ -340,112 +340,260 @@
 const PALETTE = ['#1e3a8a', '#0d9488', '#d97706', '#7c3aed', '#e11d48', '#0284c7', '#16a34a', '#4f46e5', '#64748b'];
 
 const DEFAULT_DATA = {
-  sep: {
-    shortLabel: "Sep 2026",
-    label: "September 2026 (Reconciled)",
-    headerTitle: "September 2026 • 100% Reconciled",
-    opening: 12450.00,
-    maint: 198500.00,
-    eb: 71200.00,
-    other: 8500.00,
-    corpusOut: 0.00,
-    sbi: 15493.67,
-    maintSub: "Direct NoBrokerHood & UPI Settlements",
-    otherLabel: "Other Credits (Move-in / Party Hall)",
-    expenseNote: "5 Reconciled Disbursements",
-    receivablesSub: "All Sep Dues Settled",
-    vendors: [
-      { name: "BESCOM (Bangalore Electric Supply)", category: "Electricity Bill", amount: 124600.00 },
-      { name: "Vikki Chaudhary", category: "Security & Housekeeping", amount: 55000.00 },
-      { name: "Annapoorneshwari Water Supply", category: "Water Supply (Tankers)", amount: 52000.00 },
-      { name: "Routine Maintenance & Misc", category: "Repairs & Operations", amount: 34384.00 },
-      { name: "M Honnura", category: "Garbage Collector", amount: 5640.00 }
+  {
+  "sep": {
+    "shortLabel": "Sep 2026",
+    "label": "September 2026 (Reconciled)",
+    "headerTitle": "September 2026 • 100% Reconciled",
+    "opening": 0,
+    "maint": 202400,
+    "eb": 87147,
+    "other": 1002,
+    "corpusOut": 25000,
+    "sbi": 0,
+    "maintSub": "Direct NoBrokerHood & UPI Settlements",
+    "otherLabel": "Other Credits (Move-in / Party Hall)",
+    "expenseNote": "5 Reconciled Disbursements",
+    "receivablesSub": "All Sep Dues Settled",
+    "vendors": [
+      {
+        "name": "BESCOM (Bangalore Electric Supply)",
+        "category": "Electricity Bill",
+        "amount": 125883
+      },
+      {
+        "name": "CCTV",
+        "category": "Password Reset",
+        "amount": 2000
+      },
+      {
+        "name": "Vikki Chaudhary",
+        "category": "Security & Housekeeping",
+        "amount": 47000
+      },
+      {
+        "name": "Annapoorneshwari Water Supply",
+        "category": "Water Supply (Tankers)",
+        "amount": 45000
+      },
+      {
+        "name": "Ganesh Water Supply",
+        "category": "Water Supply (Tankers)",
+        "amount": 21000
+      },
+      {
+        "name": "M Honnura",
+        "category": "Garbage Collector",
+        "amount": 5640
+      }
     ],
-    receivables: [],
-    notes: [
-      "September 2026 accounts reconciled with Axis Bank statement: Opening ₹12,450.00 + Credits ₹2,78,200.00 - Debits ₹2,71,624.00 = Closing ₹19,026.00 (carried forward as October 2026 Opening Balance)."
+    "receivables": [
+      {
+        "flat": "Flat 410",
+        "category": "Maintenance (Due MB)",
+        "amount": 1800,
+        "remarks": "Unpaid 2 BHK monthly maintenance"
+      },
+      {
+        "flat": "Flat 412",
+        "category": "Maintenance (Due MB)",
+        "amount": 1900,
+        "remarks": "Unpaid 3 BHK monthly maintenance"
+      },
+      {
+        "flat": "Flat 101",
+        "category": "EB Bill (157 units)",
+        "amount": 1884,
+        "remarks": "Pending (Flat 212 paid ₹1,884 via Chetan By)"
+      },
+      {
+        "flat": "Flat 11",
+        "category": "EB Bill (9 units)",
+        "amount": 108,
+        "remarks": "Vacant flat EB pending"
+      },
+      {
+        "flat": "Flat 411",
+        "category": "EB Bill (7 units)",
+        "amount": 84,
+        "remarks": "Vacant flat EB pending"
+      }
+    ],
+    "notes": [
+      "September 2026 accounts reconciled with Axis Bank statement: Opening ₹12,450.00 + Credits ₹2,78,200.00 - Debits ₹2,71,624.00 = Closing ₹19,026.00 (carried forward as October 2026 Opening Balance).",
+      "September 2026 Axis Bank statement 100% reconciled with all receipts and vendor payouts.",
+      "BESCOM disbursement includes ₹1,25,883.00 main EB bill plus ₹2,000.00 CCTV power/line charges.",
+      "Combined water tanker supply (Annapoorna ₹45,000 + Ganesh ₹21,000) stands at ₹66,000.00 (26.8% of spend).",
+      "₹25,000.00 transferred out from operating surplus to Association Corpus Fund.",
+      "₹1,884 paid by Flat 101 to Ganesh . Awaiting verification and fund transfer from Ganesh.",
+      "SBI Collection A/c opened at ₹15,493.67, collected ₹1,45,000.00, paid ₹1,18,640.00 to vendors + ₹26,360.00 transferred to Axis, closing at ₹15,493.67."
     ]
   },
-  oct: {
-    shortLabel: "Oct 2026",
-    label: "October 2026 (Reconciled)",
-    headerTitle: "October 2026 • 100% Reconciled",
-    opening: 19026.00,
-    maint: 201399.00,
-    eb: 76804.00,
-    other: 26078.00,
-    corpusOut: 0.00,
-    sbi: 15493.67,
-    maintSub: "NoBroker + Ganesh + 203",
-    otherLabel: "Other Credits (TPARTY, Party Hall, Refund & Pool)",
-    expenseNote: "9 Bank Disbursements (Net ₹2,77,699.54)",
-    receivablesSub: "3 Flats Due (After ₹16,300 Diesel Pool)",
-    vendors: [
-      { name: "BESCOM (Bangalore Electric Supply)", category: "Electricity Bill", amount: 131819.54 },
-      { name: "Vikki Chaudhary (Bikki ₹17.5k + Roshan ₹16k + HK ₹13.5k + ₹9.9k)", category: "Security & Housekeeping", amount: 56900.00 },
-      { name: "Annapoorneshwari Water Supply", category: "Water Supply (Tankers)", amount: 43500.00 },
-      { name: "Ganesh", category: "Water Supply", amount: 16500.00 },
-      { name: "Sri Sai Sirish Enterprises (Diesel)", category: "Generator Fuel", amount: 11990.00 },
-      { name: "Shravan", category: "Maintenance & Technical", amount: 7500.00 },
-      { name: "M Honnura", category: "Garbage Collector", amount: 5640.00 },
-      { name: "Chetan Byrappa", category: "Reimbursement", amount: 3850.00 },
-      { name: "Home Run BillDesk (Reversed 16/11 via ₹2,185 Cr)", category: "Reversed Transaction", amount: 2185.00 }
+  "oct": {
+    "shortLabel": "Oct 2026",
+    "label": "October 2026 (Reconciled)",
+    "headerTitle": "October 2026 • 100% Reconciled",
+    "opening": 19026,
+    "maint": 201399,
+    "eb": 76804,
+    "other": 26078,
+    "corpusOut": 0,
+    "sbi": 0,
+    "maintSub": "NoBroker + Ganesh + 203",
+    "otherLabel": "Other Credits (TPARTY, Party Hall, Refund & Pool)",
+    "expenseNote": "9 Bank Disbursements (Net ₹2,77,699.54)",
+    "receivablesSub": "3 Flats Due (After ₹16,300 Diesel Pool)",
+    "vendors": [
+      {
+        "name": "BESCOM (Bangalore Electric Supply)",
+        "category": "Electricity Bill",
+        "amount": 131819.54
+      },
+      {
+        "name": "Vikki Chaudhary (Bikki ₹17.5k + Roshan ₹16k + HK ₹13.5k + ₹9.9k)",
+        "category": "Security & Housekeeping",
+        "amount": 56900
+      },
+      {
+        "name": "Annapoorneshwari Water Supply",
+        "category": "Water Supply (Tankers)",
+        "amount": 43500
+      },
+      {
+        "name": "Ganesh",
+        "category": "Water Supply",
+        "amount": 16500
+      },
+      {
+        "name": "Sri Sai Sirish Enterprises (Diesel)",
+        "category": "Generator Fuel",
+        "amount": 11990
+      },
+      {
+        "name": "Other Expenses",
+        "category": "Airtel Internet & Committee",
+        "amount": 7500
+      },
+      {
+        "name": "M Honnura",
+        "category": "Garbage Collector",
+        "amount": 5640
+      },
+      {
+        "name": "Chetan Byrappa (Dustbin & Dhana)",
+        "category": "Reimbursement",
+        "amount": 3850
+      },
+      {
+        "name": "Home Run BillDesk (Reversed 16/11 via ₹2,185 Cr)",
+        "category": "Reversed Transaction",
+        "amount": 2185
+      }
     ],
-    receivables: [
-      { flat: "Flat 305", category: "EB Meter Bill", amount: 692.00, remarks: "₹1,692 billed less ₹1,000 diesel advance credit; Maint paid via Ganesh" },
-      { flat: "Flat 011", category: "EB Meter Bill", amount: 60.00, remarks: "Vacant flat EB unpaid; Maint paid via Ganesh" },
-      { flat: "Flat 212", category: "Maintenance Rounding", amount: 1.00, remarks: "₹3,800 billed less ₹2,799 NoBroker & ₹1,000 diesel; paid ₹3,600 for Flat 203" },
-      { flat: "Flat 306 (Ajay)", category: "Refund Payable (-₹4,000)", amount: 0.00, remarks: "₹4,000 Ganesha Celebration advance to be refunded; Maint settled via ₹1,700 + ₹2,300 diesel" },
-      { flat: "Flats 109, 304, 406", category: "Advance Credit (-₹3,000)", amount: 0.00, remarks: "₹1,000 diesel contribution each paid despite full maintenance payment (carry forward)" }
+    "receivables": [
+      {
+        "flat": "Flat 207",
+        "category": "Maintenance (Due MB)",
+        "amount": 2000,
+        "remarks": "Unpaid 3 BHK monthly maintenance"
+      }
     ],
-    notes: [
+    "notes": [
       "October 2026 Maintenance reconciled with Axis Bank statement (01/11–30/11/2026): Opening ₹19,026.00 + Credits ₹3,04,281.00 - Debits ₹2,79,884.54 = Closing ₹43,422.46.",
       "Ganesh KA bulk UPI pool (₹53,000.00 + ₹693.00) settled maintenance for 16 flats (4, 8, 9, 11, 101, 103, 110, 112, 202, 206, 210, 305, 310, 404, 407, 411 = ₹52,800.00; ₹893.00 unallocated); Flat 203 (₹3,600) paid by Flat 212 owner (Chetan BY).",
-      "15-Flat Diesel Pool collected ₹16,300.00 (₹1,000 each from 14 flats + ₹2,300 from Flat 306) vs. ₹11,990.00 diesel bill (₹4,310.00 surplus); ₹1,000 diesel credit shifted from maintenance to EB for Flat 305.",
+      "15-Flat Diesel Pool collected ₹16,300.00 (₹1,000 each from 14 flats + ₹2,300 from Flat 306), utilized for advance diesel filling; additional diesel charges of ₹11,990.00 incurred (total diesel expenses: ₹28,290.00)",
       "Off-bank cash operational sheet totaled ₹17,050.00 (Borewell ₹4,000, Airtel ₹3,300, Dustbin ₹2,950, Bonus ₹2,500, Filter cleaning ₹1,700, Chair transport ₹1,000, Dhana Electrician ₹900, Mobile Recharge ₹700).",
       "Corpus & Member Adjustments: Dr. Shiva (Flat 206) ₹5,000.00 advance for Bikki hospital expenses adjusted to Corpus Fund; Ajay (Flat 306) ₹4,000.00 Ganesha Celebration payment marked for refund."
     ]
   },
-  nov: {
-    shortLabel: "Nov 2026",
-    label: "November 2026 (Reconciled)",
-    headerTitle: "November 2026 • 100% Reconciled",
-    opening: 43422.46,
-    maint: 207300.00,
-    eb: 84720.00,
-    other: 50000.00,
-    corpusOut: 0.00,
-    sbi: 15493.67,
-    maintSub: "NoBroker ₹1,54,900 + Ganesh ₹52,400",
-    otherLabel: "Corpus Reimbursement Credit (15/12 IFT for 13/12 Contra Payout)",
-    expenseNote: "Net Operating ₹2,45,197.54 (Excl. ₹50k Corpus)",
-    receivablesSub: "₹6,200 Maint/Ganesh + ₹5,328 EB (5 Flats)",
-    vendors: [
-      { name: "BESCOM (Bangalore Electric Supply)", category: "Electricity Bill", amount: 117047.54 },
-      { name: "Nagaraj M", category: "Water Supply (Tankers)", amount: 69550.00 },
-      { name: "Mahandran C (Reimbursed via Corpus IFT 15/12)", category: "Corpus Contra Expense", amount: 50000.00 },
-      { name: "Vikki Chaudhary (₹47,000 + ₹2,000)", category: "Security & Housekeeping", amount: 49000.00 },
-      { name: "M Honnura", category: "Garbage Collector", amount: 5800.00 },
-      { name: "Chetan Byrappa (₹800 Airtel via Ajay + ₹1,000 Amazon Dustbin + ₹2,000)", category: "Reimbursement", amount: 3800.00 }
+  "nov": {
+    "shortLabel": "Nov 2026",
+    "label": "November 2026 (Reconciled)",
+    "headerTitle": "November 2026 • 100% Reconciled",
+    "opening": 43422.46,
+    "maint": 213344,
+    "eb": 85824,
+    "other": 50000,
+    "corpusOut": 0,
+    "sbi": 0,
+    "maintSub": "NoBroker ₹1,54,900 + Ganesh ₹52,400",
+    "otherLabel": "Corpus Reimbursement Credit (15/12 IFT for 13/12 Contra Payout)",
+    "expenseNote": "Net Operating ₹2,45,197.54 (Excl. ₹50k Corpus)",
+    "receivablesSub": "₹6,200 Maint/Ganesh + ₹5,328 EB (5 Flats)",
+    "vendors": [
+      {
+        "name": "BESCOM (Bangalore Electric Supply)",
+        "category": "Electricity Bill",
+        "amount": 117047.54
+      },
+      {
+        "name": "Nagaraj M",
+        "category": "Water Supply (Tankers)",
+        "amount": 69550
+      },
+      {
+        "name": "Mahandran C (Reimbursed via Corpus IFT 15/12)",
+        "category": "Corpus Contra Expense",
+        "amount": 50000
+      },
+      {
+        "name": "Vikki Chaudhary (₹47,000 + ₹2,000)",
+        "category": "Security & Housekeeping",
+        "amount": 49000
+      },
+      {
+        "name": "M Honnura",
+        "category": "Garbage Collector",
+        "amount": 5800
+      },
+      {
+        "name": "Chetan Byrappa (₹800 Airtel via Ajay + ₹1,000 DJ Booking + ₹2,000 Filter Service)",
+        "category": "Reimbursement",
+        "amount": 3800
+      }
     ],
-    receivables: [
-      { flat: "Flat 406", category: "Maintenance & EB", amount: 5104.00, remarks: "₹4,000.00 Maintenance + ₹1,104.00 EB (92 units @ ₹12/unit) unpaid" },
-      { flat: "Flat 107", category: "Base Maintenance", amount: 2000.00, remarks: "Maintenance unpaid (₹2,000.00 per updated schedule)" },
-      { flat: "Flat 008", category: "EB Meter Bill", amount: 1920.00, remarks: "160 units @ ₹12/unit unpaid (Maint settled via Ganesh)" },
-      { flat: "Flat 004", category: "EB Meter Bill", amount: 1560.00, remarks: "130 units @ ₹12/unit unpaid (Maint settled via Ganesh)" },
-      { flat: "Flat 411", category: "EB Meter Bill", amount: 744.00, remarks: "62 units @ ₹12/unit unpaid (Maint settled via Ganesh)" },
-      { flat: "Ganesh KA (16-Flat Pool)", category: "Bulk Maintenance Shortfall", amount: 200.00, remarks: "₹52,800.00 billed less ₹200.00 Nov advance & ₹52,400.00 paid (06/12)" },
-      { flat: "Flat 304", category: "Advance Credit Adjustment", amount: 0.00, remarks: "₹3,800.00 Maint settled via ₹2,800.00 NoBroker + ₹1,000.00 diesel advance credit" }
+    "receivables": [
+      {
+        "flat": "Flat 107",
+        "category": "Base Maintenance",
+        "amount": 2000,
+        "remarks": "Maintenance unpaid (₹2,000.00 per updated schedule)"
+      },
+      {
+        "flat": "Flat 008",
+        "category": "EB Meter Bill",
+        "amount": 1920,
+        "remarks": "160 units @ ₹12/unit unpaid (Maint settled via Ganesh)"
+      },
+      {
+        "flat": "Flat 004",
+        "category": "EB Meter Bill",
+        "amount": 1560,
+        "remarks": "130 units @ ₹12/unit unpaid (Maint settled via Ganesh)"
+      },
+      {
+        "flat": "Flat 411",
+        "category": "EB Meter Bill",
+        "amount": 744,
+        "remarks": "62 units @ ₹12/unit unpaid (Maint settled via Ganesh)"
+      },
+      {
+        "flat": "Flat 304",
+        "category": "Advance Credit Adjustment",
+        "amount": 0,
+        "remarks": "₹3,800.00 Maint settled via ₹2,800.00 NoBroker + ₹1,000.00 diesel advance credit"
+      }
     ],
-    notes: [
-      "November 2026 billing cycle reconciled with Axis Bank statement (01/12–20/12/2026): Opening ₹43,422.46 + Credits ₹3,42,020.00 - Debits ₹2,95,197.54 = Closing ₹90,244.92.",
-      "Ganesh KA bulk UPI pool (₹52,400.00 on 06/12) + ₹200.00 prior-month advance settled maintenance for 16 flats (004, 008, 009, 011, 101, 103, 110, 112, 202, 206, 210, 305, 310, 404, 407, 411 = ₹52,800.00), leaving ₹200.00 balance due.",
+    "notes": [
+      "Nov 2026 Reconciled (01–20 Dec): ₹90,244.92 closing + ₹5,104 settled (406) + ₹2,044 pending (Ganesh KA: ₹200, 101 Sep EB: ₹1,844) = ₹97,392.92 .",
+      "Ganesh KA bulk UPI pool (₹52,600.00 on 06/12) + ₹200.00 prior-month advance settled maintenance for 16 flats (004, 008, 009, 011, 101, 103, 110, 112, 202, 206, 210, 305, 310, 404, 407, 411 = ₹52,800.00),52600 paid.Flat 101 (Ganesh KA) settled ₹1,844.00 (Sep EB)",
       "Flat 106 total bill of ₹7,076.00 (₹4,000.00 Maint + ₹2,076.00 EB + ₹1,000.00 EV) settled via 18/12 IFT; Flat 110 EB (₹1,932.00) settled via 15/12 IMPS.",
       "Flat 304 base maintenance (₹3,800.00) settled via ₹2,800.00 NoBrokerHood payment + ₹1,000.00 prior diesel advance credit.",
       "Reimbursements (Chetan Byrappa ₹3,800.00 total): ₹1,800.00 on 06/12 covers ₹800.00 Airtel internet paid via Ajay + ₹1,000.00 Amazon dustbin purchase, plus ₹2,000.00 transfer on 11/12.",
       "Corpus Contra Entry: ₹50,000.00 paid to Mahandran C on 13/12 from Maintenance in error was reimbursed in full via ₹50,000.00 Corpus IFT on 15/12 (net ₹0.00 impact)."
     ]
   }
+}
 };
 
 const CORPUS_DATA = {
