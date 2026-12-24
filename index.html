@@ -292,7 +292,7 @@
     </div>
     <div class="actions">
       <button id="editMonthBtn" class="btn-edit" onclick="openEditModal()">Edit Month Data</button>
-      <button class="btn-wa" onclick="openWhatsappModal()">Copy WhatsApp Summary</button>
+      <!----<button class="btn-wa" onclick="openWhatsappModal()">Copy WhatsApp Summary</button>---->
       <button class="btn-pdf" onclick="window.print()">Print / Save PDF</button>
     </div>
   </div>
@@ -340,7 +340,7 @@
 const PALETTE = ['#1e3a8a', '#0d9488', '#d97706', '#7c3aed', '#e11d48', '#0284c7', '#16a34a', '#4f46e5', '#64748b'];
 
 const DEFAULT_DATA = {
-  {
+  
   "sep": {
     "shortLabel": "Sep 2026",
     "label": "September 2026 (Reconciled)",
@@ -593,7 +593,7 @@ const DEFAULT_DATA = {
       "Corpus Contra Entry: ₹50,000.00 paid to Mahandran C on 13/12 from Maintenance in error was reimbursed in full via ₹50,000.00 Corpus IFT on 15/12 (net ₹0.00 impact)."
     ]
   }
-}
+
 };
 
 const CORPUS_DATA = {
@@ -1154,7 +1154,7 @@ function saveMonthlyEdits() {
   alert('Unable to save changes. Please check browser storage.');
   console.error(error);
 }
-  render();
+  <!---render();--->
 }
 
 function resetDefaultData() {
